@@ -2,35 +2,20 @@
 
 Offline rental listing fraud, duplicate, and affordability-risk scoring with renter-safe explanations.
 
-This is a local-first, synthetic-data prototype inspired by a company-specific project plan for **Zumper**. It is built to demonstrate the engineering shape of `trust-cardamom` without private data, credentials, external APIs, or hosted services.
+The useful claim is narrow and testable: Rental marketplaces need visible trust artifacts that catch scam listings without over-blocking legitimate landlords. A renter-facing trust card shows verified signals, suspicious patterns, and a safe next step in one screen.
 
-## Why it matters
+## Failure model
 
-Rental marketplaces need visible trust artifacts that catch scam listings without over-blocking legitimate landlords.
+Offline rental listing fraud, duplicate, and affordability-risk scoring with renter-safe explanations.
 
-## What it does
+## Measurement loop
 
-- Generates deterministic synthetic `listing` scenarios.
-- Scores each scenario against domain-specific quality gates.
-- Produces evidence-backed findings for realistic failure modes.
-- Writes a static dashboard, JSON reports, benchmark output, and a portable demo pack.
-- Exposes a JSONL tool loop for local agent integration.
+- Builds 220 synthetic `listing` cases for the `trust-cardamom` workflow, including clean and degraded paths.
+- Grades `listing` runs on `scam_recall`, `false_positive_rate`, `duplicate_cluster_quality`, and `renter_explanation_score` so the pass/fail result has named evidence behind it.
+- Exercises failure modes around `stolen_photos`, `below_market_lure`, `off_platform_payment`, and `identity_mismatch` instead of leaving those edge cases as prose.
+- Materializes the `trust-cardamom` review packet as JSON, dashboard HTML, benchmark output, and a portable demo bundle.
 
-## Metrics
-
-- `scam_recall`
-- `false_positive_rate`
-- `duplicate_cluster_quality`
-- `renter_explanation_score`
-
-## Failure modes
-
-- `stolen_photos`
-- `below_market_lure`
-- `off_platform_payment`
-- `identity_mismatch`
-
-## Quickstart
+## Commands
 
 ```bash
 uv sync --extra dev
@@ -42,7 +27,7 @@ uv run rental-trust benchmark --iterations 100
 uv run rental-trust export-demo-pack
 ```
 
-## Expected outputs
+## Outputs
 
 - `data/scenarios.json`
 - `outputs/summary.json`
@@ -52,7 +37,7 @@ uv run rental-trust export-demo-pack
 - `outputs/benchmark.json`
 - `outputs/demo-pack.zip`
 
-## Validation
+## Test path
 
 ```bash
 uv run ruff check .
@@ -62,6 +47,6 @@ uv run rental-trust verify
 uv run rental-trust benchmark --iterations 100
 ```
 
-## Demo hook
+## Local-only contract
 
-A renter-facing trust card shows verified signals, suspicious patterns, and a safe next step in one screen.
+`Rental Trust Card Local` checks in synthetic fixtures only. Runtime state, dashboards, caches, virtual environments, and generated packs stay out of git.
