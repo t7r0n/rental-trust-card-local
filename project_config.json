@@ -2,12 +2,12 @@
   "repo": "rental-trust-card-local",
   "package": "rental_trust_card_local",
   "cli": "rental-trust",
-  "company": "Zumper",
+  "company": "Rental Trust Card Lab",
   "title": "Rental Trust Card Local",
   "tagline": "Offline rental listing fraud, duplicate, and affordability-risk scoring with renter-safe explanations.",
   "problem": "Rental marketplaces need visible trust artifacts that catch scam listings without over-blocking legitimate landlords.",
   "project": "trust-cardamom",
-  "plan_slug": "zumper",
+  "plan_slug": "rental-risk-card",
   "scenario": "listing",
   "fixture_count": 220,
   "clean_count": 70,
@@ -25,8 +25,7 @@
   ],
   "wow": "A renter-facing trust card shows verified signals, suspicious patterns, and a safe next step in one screen.",
   "sources": [
-    "https://help.zumper.com/hc/en-us/articles/8731474628251",
-    "https://www.zumper.com/blog/is-zumper-reliable/",
+    "local-synthetic-fixture",
     "https://www.ftc.gov/system/files/ftc_gov/pdf/rental-scams-spotlight-2025.pdf"
   ]
 }
